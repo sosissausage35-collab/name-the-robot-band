@@ -6,15 +6,19 @@ const LINE =
   "The Rusty Bolts — hit single '404: Love Not Found', a dial-up power ballad about a toaster dumped for a smarter fridge.";
 
 // Validation gate: exactly one line, non-empty, under 200 characters.
-if (LINE.length === 0) {
-  throw new Error("LINE must not be empty.");
+function validateLine(line: string): void {
+  if (line.length === 0) {
+    throw new Error("LINE must not be empty.");
+  }
+  if (line.length > 200) {
+    throw new Error(`LINE is ${line.length} characters; it must be under 200.`);
+  }
+  if (/\r|\n/.test(line)) {
+    throw new Error("LINE must be a single line.");
+  }
 }
-if (LINE.length > 200) {
-  throw new Error(`LINE is ${LINE.length} characters; it must be under 200.`);
-}
-if (/\r|\n/.test(LINE)) {
-  throw new Error("LINE must be a single line.");
-}
+
+validateLine(LINE);
 
 console.log(LINE);
 console.log(`Characters: ${LINE.length}`);
